@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:productlab
+    username: sa
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: true
+  data:
+    redis :
+      host: localhost
+      port: 6379
+      timeout: 3s
+  cache:
+    type: redis
+server:
+  port: 8080
