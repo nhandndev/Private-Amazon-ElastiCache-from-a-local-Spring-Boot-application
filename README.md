@@ -1,4 +1,4 @@
-# Lab 2 — Private Amazon ElastiCache from a local Spring Boot application
+# Private Amazon ElastiCache from a local Spring Boot application
 
 I connected a Spring Boot Product API on my Mac to **Amazon ElastiCache Serverless for Valkey** in a private AWS VPC. I configured AWS resources through the console and used AWS Client VPN to reach the cache. The application kept H2 in memory on the Mac as its database. The final test on AWS verified a cache miss, a cache hit, and list invalidation after POST, PUT, and DELETE.
 
