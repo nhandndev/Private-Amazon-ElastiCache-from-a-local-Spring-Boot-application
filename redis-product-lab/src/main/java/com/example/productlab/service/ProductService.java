@@ -20,18 +20,19 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class ProductService {
     private static final Logger log = LoggerFactory.getLogger(ProductService.class);
+    private static final String PRODUCT_LIST_KEY = "'all'";
 
     private final ProductRepository repository;
 
     public ProductService(ProductRepository repository) {
         this.repository = repository;
     }
-    @CacheEvict(cacheNames = "productList",allEntries = true)
+    @CacheEvict(cacheNames = "productList", key = PRODUCT_LIST_KEY)
     public ProductResponse createProduct(ProductRequest request) {
         Product product = new Product(request.name(), request.price(), request.stock());
         return ProductResponse.from(repository.save(product));
     }
-    @Cacheable(cacheNames = "productList")
+    @Cacheable(cacheNames = "productList", key = PRODUCT_LIST_KEY)
     public List<ProductResponse> getAllProducts() {
         log.info("DB_READ all products");
         return repository.findAll().stream()
@@ -46,7 +47,7 @@ public class ProductService {
 
     @Caching(evict = {
             @CacheEvict(cacheNames = "products",key = "#p0" ),
-            @CacheEvict(cacheNames = "productList",allEntries = true)
+            @CacheEvict(cacheNames = "productList", key = PRODUCT_LIST_KEY)
     })
     public ProductResponse updateProduct(Long id, ProductRequest request) {
         Product product = findProduct(id);
@@ -55,7 +56,7 @@ public class ProductService {
     }
     @Caching(evict = {
             @CacheEvict(cacheNames = "products",key = "#p0" ),
-            @CacheEvict(cacheNames = "productList",allEntries = true)
+            @CacheEvict(cacheNames = "productList", key = PRODUCT_LIST_KEY)
     })
     public void deleteProduct(Long id) {
         repository.delete(findProduct(id));

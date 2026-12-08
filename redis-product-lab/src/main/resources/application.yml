@@ -1,4 +1,6 @@
 spring:
+  profiles:
+    default: local
   datasource:
     url: jdbc:h2:mem:productlab
     username: sa
@@ -11,9 +13,7 @@ spring:
     open-in-view: false
     show-sql: true
   data:
-    redis :
-      host: localhost
-      port: 6379
+    redis:
       timeout: 3s
   cache:
     type: redis
